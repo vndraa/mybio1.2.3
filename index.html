@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evan Suhendra | Engineer Portfolio</title>
+
+<style>
+:root{
+  --bg:#050505;
+  --text:#fff;
+  --accent:#00ff88;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.3s, color 0.3s}
+canvas{position:fixed;inset:0;z-index:-1}
+
+header{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+h1{color:var(--accent);text-shadow:0 0 20px var(--accent)}
+.avatar{
+  width:150px;height:150px;border-radius:50%;
+  border:3px solid var(--accent);
+  box-shadow:0 0 25px var(--accent);
+  margin-bottom:15px;
+  transition:.4s;
+}
+.avatar:hover{transform:scale(1.1)}
+.btn{
+  display:inline-block;
+  margin:5px;
+  padding:10px 20px;
+  background:var(--accent);
+  color:#000;
+  border-radius:25px;
+  font-weight:bold;
+  text-decoration:none;
+}
+section{max-width:900px;margin:auto;padding:80px 20px}
+.card{
+  background:rgba(255,255,255,.05);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:25px;
+}
+.card h2{color:var(--accent)}
+
+.controls{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:rgba(0,0,0,.7);
+  padding:15px;
+  border-radius:15px;
+}
+.controls label{font-size:.8rem}
+.controls button, .controls select, .controls input {
+  width: auto;
+  padding:5px 10px;
+  margin-top:5px;
+  font-size:.8rem;
+}
+
+#status{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:#000;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:.8rem;
+  box-shadow:0 0 10px var(--accent);
+  transition: background 0.3s, color 0.3s;
+}
+
+footer{text-align:center;padding:30px;opacity:.6}
+
+/* Skill Bars */
+.skill {
+  margin-bottom:15px;
+}
+.skill-name {
+  font-size:0.9rem;
+  margin-bottom:5px;
+}
+.skill-bar {
+  width:100%;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  overflow:hidden;
+  height:15px;
+}
+.skill-fill {
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  border-radius:10px;
+  transition: width 1s ease-in-out;
+}
+
+/* Theme Switcher Button */
+#themeToggle {
+  margin-top:10px;
+  cursor:pointer;
+  background:var(--accent);
+  border:none;
+  color:#000;
+  border-radius:25px;
+  padding:5px 15px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<div id="status">🟢 Online – Ngoding</div>
+
+<header>
+  <div>
+    <img src="potoiy.jpg" class="avatar" id="avatar">
+    <h1 id="intro"></h1>
+    <p id="typing"></p>
+
+    <a class="btn" href="https://instagram.com/elvndraprtma?igsh=azmODJ5aXNzZHJq" target="_blank">Instagram</a>
+    <a class="btn" href="https://wa.me/6283843440862" target="_blank">WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <h2>🔧 Engineer Vision</h2>
+    <p>
+      Saya ingin membangun teknologi yang berguna bagi banyak orang.<br>
+      Fokus pada problem solving, sistem, dan engineering mindset.<br>
+      Bercita-cita menjadi engineer yang berdampak nyata.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>💡 Why Me?</h2>
+    <ul>
+      <li>✔ Konsisten belajar meski masih pelajar</li>
+      <li>✔ Tidak takut mencoba hal baru</li>
+      <li>✔ Punya visi jangka panjang</li>
+      <li>✔ Suka memecahkan masalah</li>
+    </ul>
+  </div>
+
+  <!-- Skill Bars Section -->
+  <div class="card" id="skillsSection">
+    <h2>🛠 Skills</h2>
+    <div class="skill">
+      <div class="skill-name">HTML</div>
+      <div class="skill-bar"><div class="skill-fill" data-percent="90%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">CSS</div>
+      <div class="skill-bar"><div class="skill-fill" data-percent="85%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar"><div class="skill-fill" data-percent="80%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Python</div>
+      <div class="skill-bar"><div class="skill-fill" data-percent="70%"></div></div>
+    </div>
+    <button id="themeToggle">Toggle Theme</button>
+  </div>
+</section>
+
+<footer>© 2026 Evan Suhendra</footer>
+
+<!-- MATRIX CONTROL -->
+<div class="controls">
+  <label>Matrix Speed</label>
+  <input type="range" min="10" max="100" value="33" id="speed">
+
+  <button onclick="pauseMatrix()">Pause</button>
+  <button onclick="glitch()">Glitch</button>
+
+  <select onchange="changeColor(this.value)">
+    <option value="#00ff00">Hijau</option>
+    <option value="#00ccff">Biru</option>
+    <option value="#ff0033">Merah</option>
+  </select>
+</div>
+
+<script>
+// INTRO
+const nameText="EVAN SUHENDRA";
+let i=0;
+const intro=document.getElementById("intro");
+(function show(){
+  if(i<nameText.length){
+    intro.innerHTML+=nameText[i++];
+    setTimeout(show,120);
+  }else intro.innerHTML="Selamat Datang di Web Engineer Saya";
+})();
+
+// TYPING
+const typingText="Pelajar | Future Engineer | Lebak Banten";
+let t=0;
+(function type(){
+  if(t<typingText.length){
+    typing.innerHTML+=typingText[t++];
+    setTimeout(type,70);
+  }
+})();
+
+// LIVE STATUS
+function updateStatus(){
+  const h=new Date().getHours();
+  const statusDiv = document.getElementById("status");
+  let statusText = "";
+  if(h>=22||h<6){
+    statusText="🔴 Offline – Tidur 😴";
+    statusDiv.style.background="#222";
+    statusDiv.style.color="#888";
+  }else if(h>=8&&h<=15){
+    statusText="🟢 Online – Belajar / Ngoding";
+    statusDiv.style.background="#000";
+    statusDiv.style.color="#00ff88";
+  }else{
+    statusText="🟡 Idle – Santai";
+    statusDiv.style.background="#000";
+    statusDiv.style.color="#ffaa00";
+  }
+  statusDiv.innerHTML=statusText;
+}
+setInterval(updateStatus,60000);updateStatus();
+
+// EASTER EGG (Klik foto 5x)
+let click=0;
+avatar.onclick=()=>{
+  click++;
+  if(click===5){
+    alert("🔥 Engineer sejati tidak berhenti belajar 🔥");
+    click=0;
+  }
+};
+
+// MATRIX
+const c=document.getElementById("matrix");
+const ctx=c.getContext("2d");
+
+let fontSize = 14;
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+
+let letters = "01EVANENGINEER";
+let cols = Math.floor(c.width / fontSize);
+let drops = Array(cols).fill(1);
+
+let color = "#00ff00";
+let running = true;
+let interval = 33;
+
+function draw(){
+  if(!running) return;
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle = color;
+  ctx.font = fontSize + "px monospace";
+
+  for(let i=0; i<drops.length; i++){
+    let text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    drops[i] = drops[i] * fontSize > c.height && Math.random() > 0.975 ? 0 : drops[i] + 1;
+  }
+}
+
+let loop = setInterval(draw, interval);
+
+speed.oninput = () => {
+  interval = speed.value;
+  clearInterval(loop);
+  loop = setInterval(draw, interval);
+};
+
+function pauseMatrix(){ running = !running }
+function glitch(){ letters="!@#$%^&*EVAN"; setTimeout(()=>letters="01EVANENGINEER",800) }
+function changeColor(cval){ color = cval }
+
+window.onresize = () => {
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  cols = Math.floor(c.width / fontSize);
+  drops = Array(cols).fill(1);
+};
+
+// Skill Bars Animation
+function animateSkills(){
+  const skills = document.querySelectorAll(".skill-fill");
+  skills.forEach(skill=>{
+    skill.style.width = skill.dataset.percent;
+  });
+}
+
+// Animate when section visible
+const skillsSection = document.getElementById("skillsSection");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateSkills();
+    }
+  });
+},{threshold:0.5});
+observer.observe(skillsSection);
+
+// Theme Toggle
+const themeToggle = document.getElementById("themeToggle");
+let darkMode = true;
+themeToggle.onclick = () => {
+  if(darkMode){
+    document.body.style.background="#fff";
+    document.body.style.color="#000";
+    document.documentElement.style.setProperty('--accent','#ff5500');
+  }else{
+    document.body.style.background="#050505";
+    document.body.style.color="#fff";
+    document.documentElement.style.setProperty('--accent','#00ff88');
+  }
+  darkMode = !darkMode;
+};
+</script>
+</body>
+</html>
